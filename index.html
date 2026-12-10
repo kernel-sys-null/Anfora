@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<!--
+  ==========================================================
+  ÁNFORA - FLORERÍA
+  Página web de una florería de arreglos florales.
+
+  Puntos de la rúbrica (cada uno tiene su comentario abajo):
+  01 Estructura HTML       09 Logo
+  02 Estructura CSS        10 Fácil de usar
+  03 Manual                11 Tipografía
+  04 Fines del proyecto    12 Código identado
+  05 Creatividad           13 Carpeta única
+  06 Multimedia            14 Comentario multilínea
+  07 Tiempo y forma        15 Pie de página
+  08 Metadatos
+
+  13 CARPETA ÚNICA: todo está en este archivo (index.html).
+  No usa JavaScript, solo HTML y CSS.
+  Las imágenes son fotos JPG gratuitas de Unsplash
+  (unsplash.com), se cargan desde internet.
+  ==========================================================
+-->
+<html lang="es">
+  <head>
+    <!--
+      08 METADATOS
+      Datos de la página: idioma, tamaño en celular,
+      descripción, autor y título.
+    -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Ánfora, florería de arreglos florales.">
+    <meta name="keywords" content="florería, flores, arreglos florales, rosas, orquídeas">
+    <meta name="author" content="Ánfora Florería">
+    <title>Ánfora | Florería</title>
+
+    <style>
+      /*
+        02 ESTRUCTURA CSS
+        El CSS está ordenado así:
+        1. General  2. Encabezado  3. Productos
+        4. Admin  5. Pie de página  6. Celular
+      */
+
+      /* ---------- 1. General ---------- */
+      /*
+        11 TIPOGRAFÍA
+        Títulos con letra Georgia (serif) y
+        textos con letra Arial (sans-serif).
+      */
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        color: #333;
+        background-color: #fff8f3;
+      }
+
+      h1, h2, h3 {
+        font-family: Georgia, serif;
+      }
+
+      h2 {
+        text-align: center;
+        color: #b5651d;
+      }
+
+      section {
+        padding: 30px 20px;
+        max-width: 900px;
+        margin: auto;
+      }
+
+      img {
+        width: 100%;
+        border-radius: 8px;
+      }
+
+      /* ---------- 2. Encabezado ---------- */
+      header {
+        background-color: #b5651d;
+        color: white;
+        text-align: center;
+        padding: 15px;
+      }
+
+      header h1 {
+        margin: 0;
+      }
+
+      nav a {
+        color: white;
+        margin: 0 10px;
+      }
+
+      /* ---------- 3. Productos ---------- */
+      .productos {
+        display: flex;
+        gap: 15px;
+      }
+
+      .producto {
+        flex: 1;
+        background-color: white;
+        border: 1px solid #ddd;
+        padding: 10px;
+        text-align: center;
+      }
+
+      .producto img {
+        height: 180px;
+        object-fit: cover;
+      }
+
+      .precio {
+        font-weight: bold;
+        color: #b5651d;
+      }
+
+      /* ---------- 4. Admin ---------- */
+      .login input {
+        display: block;
+        margin-bottom: 10px;
+        padding: 6px;
+      }
+
+      /* El panel solo aparece si usuario y contraseña son correctos */
+      .panel {
+        display: none;
+      }
+
+      .login:valid {
+        display: none;
+      }
+
+      .login:valid + .panel {
+        display: block;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        background-color: white;
+      }
+
+      th, td {
+        border: 1px solid #ddd;
+        padding: 8px;
+      }
+
+      /* ---------- 5. Pie de página ---------- */
+      footer {
+        background-color: #333;
+        color: white;
+        text-align: center;
+        padding: 20px;
+      }
+
+      footer a {
+        color: #f5c08a;
+      }
+
+      /* ---------- 6. Celular ---------- */
+      /*
+        10 FÁCIL DE USAR
+        En celular los productos se ponen uno debajo de otro.
+      */
+      @media (max-width: 600px) {
+        .productos {
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!--
+      01 ESTRUCTURA HTML
+      La página usa etiquetas semánticas: header, nav,
+      main, section, article y footer.
+    -->
+    <header>
+      <!--
+        09 LOGO
+        Nombre de la tienda con una flor como logo.
+      -->
+      <h1>✿ Ánfora</h1>
+      <p>Florería</p>
+
+      <!-- 10 FÁCIL DE USAR: menú con enlaces a cada sección -->
+      <nav>
+        <a href="#productos">Productos</a>
+        <a href="#fines">Nosotros</a>
+        <a href="#manual">Manual</a>
+        <a href="#admin">Admin</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </header>
+
+    <main>
+      <!--
+        05 CREATIVIDAD
+        Portada con una foto de la florería y un mensaje.
+      -->
+      <section id="inicio">
+        <h2>Flores para cada ocasión</h2>
+        <p>En Ánfora hacemos arreglos florales con flores frescas para cumpleaños, aniversarios y fechas especiales.</p>
+        <img src="https://images.unsplash.com/photo-1776847382313-f27b726b54f7?w=900&fm=jpg&q=80" alt="Escaparate de una florería con plantas y luces">
+      </section>
+
+      <!--
+        06 MULTIMEDIA
+        Catálogo con fotos JPG de cada arreglo.
+      -->
+      <section id="productos">
+        <h2>Nuestros arreglos</h2>
+        <div class="productos">
+          <article class="producto">
+            <img src="https://images.unsplash.com/photo-1710344062551-d62090c55bbb?w=600&fm=jpg&q=80" alt="Ramo de rosas rojas">
+            <h3>Ramo de rosas</h3>
+            <p>12 rosas rojas.</p>
+            <p class="precio">$850 MXN</p>
+          </article>
+
+          <article class="producto">
+            <img src="https://images.unsplash.com/photo-1585016326448-428671b934ab?w=600&fm=jpg&q=80" alt="Orquídea rosa en maceta blanca">
+            <h3>Orquídea</h3>
+            <p>Orquídea en maceta.</p>
+            <p class="precio">$1,200 MXN</p>
+          </article>
+
+          <article class="producto">
+            <img src="https://images.unsplash.com/photo-1746822132410-0aa489a964f2?w=600&fm=jpg&q=80" alt="Peonía rosa">
+            <h3>Peonías</h3>
+            <p>Ramo de peonías rosas.</p>
+            <p class="precio">$1,450 MXN</p>
+          </article>
+        </div>
+      </section>
+
+      <!--
+        04 FINES DEL PROYECTO
+        Para qué se hizo la página.
+      -->
+      <section id="fines">
+        <h2>Fines del proyecto</h2>
+        <ul>
+          <li>Dar a conocer los arreglos de Ánfora por internet.</li>
+          <li>Que los clientes vean los precios y puedan contactar a la tienda.</li>
+          <li>Tener un panel para que la dueña revise sus productos.</li>
+        </ul>
+      </section>
+
+      <!--
+        03 MANUAL
+        Manual de usuario (cómo usar la página) y
+        manual de cuidado de las flores.
+      -->
+      <section id="manual">
+        <h2>Manual</h2>
+        <h3>Cómo usar la página</h3>
+        <ol>
+          <li>Usa el menú de arriba para moverte.</li>
+          <li>En "Productos" ves los arreglos y precios.</li>
+          <li>Para pedir, llama al número de "Contacto".</li>
+          <li>La dueña entra a "Admin" con su usuario y contraseña.</li>
+        </ol>
+
+        <h3>Cuidado de tus flores</h3>
+        <ul>
+          <li>Cambia el agua cada 2 días.</li>
+          <li>Corta los tallos en diagonal.</li>
+          <li>No las pongas al sol directo.</li>
+          <li>Riega la orquídea una vez por semana.</li>
+        </ul>
+      </section>
+
+      <!--
+        PANEL DE ADMINISTRACIÓN
+        Usuario: merchant   Contraseña: 1234
+        Cuando los dos datos son correctos, el formulario
+        se oculta y aparece el panel (solo con CSS).
+        Nota: es una maqueta, no guarda datos de verdad.
+      -->
+      <section id="admin">
+        <h2>Panel de administración</h2>
+
+        <form class="login" action="#admin" autocomplete="off">
+          <label for="usuario">Usuario</label>
+          <input type="text" id="usuario" pattern="merchant" required>
+          <label for="clave">Contraseña</label>
+          <input type="password" id="clave" pattern="1234" required>
+        </form>
+
+        <div class="panel">
+          <p>Bienvenida, merchant.</p>
+          <table>
+            <tr>
+              <th>Producto</th>
+              <th>Precio</th>
+              <th>Existencias</th>
+            </tr>
+            <tr>
+              <td>Ramo de rosas</td>
+              <td>$850</td>
+              <td>15</td>
+            </tr>
+            <tr>
+              <td>Orquídea</td>
+              <td>$1,200</td>
+              <td>8</td>
+            </tr>
+            <tr>
+              <td>Peonías</td>
+              <td>$1,450</td>
+              <td>5</td>
+            </tr>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <!--
+      15 PIE DE PÁGINA
+      Contacto, horario y derechos.
+    -->
+    <footer id="contacto">
+      <p>Teléfono de la dueña: <a href="tel:+17207275287">+1 (720) 727-5287</a></p>
+      <p>Horario: lunes a sábado de 9:00 a 19:00</p>
+      <p>© 2026 Ánfora Florería. Fotos: Unsplash.</p>
+    </footer>
+
+    <!--
+      07 TIEMPO Y FORMA: página completa y entregada en un archivo.
+      12 CÓDIGO IDENTADO: todo el código usa 2 espacios.
+      14 COMENTARIO MULTILÍNEA: cada sección tiene su comentario.
+    -->
+  </body>
+</html>
